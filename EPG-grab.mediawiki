@@ -34,3 +34,6 @@ Show the grabbed titles:
 <pre>
 cat $EPG_FILE | grep '<title'
 </pre>
+
+= Programme guide =
+
