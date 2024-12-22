@@ -50,11 +50,10 @@ cat $DVB_CHANNELS_FILE | grep -A 16 'RTS 1'
 
 Record from a channel:
 <pre>
-ADAPTER=0
 CHANNEL='RTS 1'
-DVB_CHANNELS_FILE=~/Public/www/channels-dvb.txt
 DURATION=60
 RECORD_FILE='/tmp/recording'
-dvbv5-zap -a $ADAPTER -c $DVB_CHANNELS_FILE -r "$CHANNEL" -t $DURATION -o $RECORD_FILE.ts
+DVB_CHANNELS_FILE=~/Public/www/channels-dvb.txt
+dvbv5-zap -c $DVB_CHANNELS_FILE -r "$CHANNEL" -t $DURATION -o $RECORD_FILE.ts
 ffmpeg -y -i $RECORD_FILE.ts -c copy $RECORD_FILE.mp4 2>/dev/null
 </pre>
