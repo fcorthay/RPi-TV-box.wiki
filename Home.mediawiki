@@ -5,4 +5,5 @@ with the help of a [https://www.raspberrypi.com/ Raspberry Pi] (RPi).
 The components I use are:
 * a [https://www.raspberrypi.com/products/raspberry-pi-4-model-b/ RPi 4]
 * a [https://www.hauppauge.com/pages/products/data_dualhd.html WinTV-dualHD] USB tuner stick
+* a 1&nbsp;TB harddisk
 * a RF cable connecting the RPi to the TV broadcast wall plug
