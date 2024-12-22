@@ -24,8 +24,8 @@ Create a channels file (adapt):
 COUNTRY=CH
 FRONTEND='t'
 CHANNELS_FILE_DIR=~/Public/www
-mkdir -p $CHANNELS_FILE_DIR
 SCANNED_CHANNELS_FILE="$CHANNELS_FILE_DIR/channels-scan.txt"
+mkdir -p $CHANNELS_FILE_DIR
 start=`date +%s`
 w_scan -c $COUNTRY -f $FRONTEND > $SCANNED_CHANNELS_FILE 2>/dev/null
 end=`date +%s`
