@@ -6,9 +6,11 @@ sudo apt install -y dvb-tools
 </pre>
 
 Check the adapter's capacities:
- ll /dev/dvb/
- dvb-fe-tool
- dvb-fe-tool -a 1
+<pre>
+ll /dev/dvb/
+dvb-fe-tool
+dvb-fe-tool -a 1
+</pre>
 
 == Build channel list ==
 
@@ -17,15 +19,30 @@ Download a scan table list:
 sudo apt install -y dtv-scan-tables
 </pre>
 
-Scan for channels:
- COUNTRY='ch'
- INITIAL_FILE="/usr/share/dvb/dvb-t/$COUNTRY-All"
- CHANNELS_FILE=~/Public/www/channels-2.txt
- <nowiki>cat $INITIAL_FILE | grep FREQUENCY | cut -d '=' -f 2 | uniq | sed 's/^[[:blank:]]*//' | sed 's/000[[:blank:]]*$//'</nowiki>
- 
- dvbv5-scan -o $CHANNELS_FILE $INITIAL_FILE
- cat $CHANNELS_FILE | grep '^\[' | sed 's/[][]//g' | sort
- cat $CHANNELS_FILE | grep -A 16 'RTS 1'
+Check channels list:
+<pre>
+COUNTRY='ch'
+INITIAL_FILE="/usr/share/dvb/dvb-t/$COUNTRY-All"
+DVB_CHANNELS_FILE=~/Public/www/channels-dvb.txt
+cat $INITIAL_FILE | grep FREQUENCY | cut -d '=' -f 2 | uniq | sed 's/^[[:blank:]]*//' | sed 's/000[[:blank:]]*$//'
+</pre>
+
+If the scan frequencies of the DVB channels file don't match those obtained with <code>w_scan</code>,
+one should make a copy of the initial file and edit it in order to match both lists.
+
+Build channels list:
+<pre>
+start=`date +%s`
+dvbv5-scan -o $DVB_CHANNELS_FILE $INITIAL_FILE
+end=`date +%s`
+echo "done in $((end-start)) seconds"
+</pre>
+
+Show channels information:
+<pre>
+cat $DVB_CHANNELS_FILE | grep '^\[' | sed 's/[][]//g' | sort
+cat $DVB_CHANNELS_FILE | grep -A 16 'RTS 1'
+</pre>
 
 If the scan frequencies of the initial file don't match those obtained with <code>w_scan</code>
 one should make a copy of the initial file and edit it in order to match both lists.
@@ -33,10 +50,12 @@ one should make a copy of the initial file and edit it in order to match both li
 == Record from a channel ==
 
 Record from a channel:
- ADAPTER=0
- CHANNEL='RTS 1'
- CHANNELS_FILE=~/Public/www/channels-2.txt
- DURATION=60
- RECORD_FILE='/tmp/recording'
- dvbv5-zap -a $ADAPTER -c $CHANNELS_FILE -r "$CHANNEL" -t $DURATION -o $RECORD_FILE.ts
- ffmpeg -y -i $RECORD_FILE.ts -c copy $RECORD_FILE.mp4 2>/dev/null
+<pre>
+ADAPTER=0
+CHANNEL='RTS 1'
+DVB_CHANNELS_FILE=~/Public/www/channels-dvb.txt
+DURATION=60
+RECORD_FILE='/tmp/recording'
+dvbv5-zap -a $ADAPTER -c $DVB_CHANNELS_FILE -r "$CHANNEL" -t $DURATION -o $RECORD_FILE.ts
+ffmpeg -y -i $RECORD_FILE.ts -c copy $RECORD_FILE.mp4 2>/dev/null
+</pre>
