@@ -17,7 +17,7 @@ With the SD card plugged-in connect the power supply and boot.
 
 I suggest to create a <code>control</code> user which will run the scripts in a closed environment:
 <pre>
-useradd -g users -G audio,video -m -s /bin/bash control
+useradd -g users -G audio,video,sudo -m -s /bin/bash control
 passwd control
 </pre>
 
