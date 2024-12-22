@@ -1,0 +1,34 @@
+= Channel scanner =
+
+[https://wiki.ubuntuusers.de/w_scan/ w_scan] is a TV channels scanner.
+
+Install it:
+<pre>
+sudo apt install w-scan
+</pre>
+
+Scan for TV DVB-T (terrestrial) channels (adapt the country):
+<pre>
+COUNTRY=CH
+w_scan -c $COUNTRY -f t
+</pre>
+
+Scan for TV DVB-C (cable) channels:
+<pre>
+COUNTRY=CH
+w_scan -c $COUNTRY -f c
+</pre>
+
+Create a channels file (adapt):
+<pre>
+COUNTRY=CH
+FRONTEND='t'
+CHANNELS_FILE_DIR=~/Public/www
+mkdir -p $CHANNELS_FILE_DIR
+CHANNELS_FILE="$CHANNELS_FILE_DIR/channels-1.txt"
+w_scan -c $COUNTRY -f $FRONTEND > $CHANNELS_FILE 2>/dev/null
+cat $CHANNELS_FILE | cut -d ':' -f 2 | sort | uniq
+</pre>
+
+The idea behind this specific path is to serve the channel information via a web server
+such as [https://www.lighttpd.net/ lighttpd] or [https://httpd.apache.org/ apache].
