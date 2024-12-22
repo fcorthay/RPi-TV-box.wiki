@@ -1,0 +1,36 @@
+An Electronic Programme Guide (EPG) can be grabbed from the channels as they are being played.
+
+= EPG grabber =
+
+Install [https://github.com/hiroshiyui/epgrab/ epgrab]:
+<pre>
+sudo apt install cmake
+cd /tmp
+git clone https://github.com/hiroshiyui/epgrab.git
+cd epgrab/
+cmake .
+make
+sudo mv epgrab /usr/bin/
+sudo chown root:root /usr/bin/epgrab
+</pre>
+
+Test it:
+<pre>
+CHANNEL='RTS 1'
+EPG_FILE='/tmp/grab.xml'
+DVB_CHANNELS_FILE=~/Public/www/channels-dvb.txt  
+start=`date +%s`
+dvbv5-zap -c $DVB_CHANNELS_FILE -r "$CHANNEL" >/dev/null 2>&1 &
+epgrab -i /dev/dvb/adapter0/demux0 > $EPG_FILE 2>/dev/null
+pkill dvbv5-zap
+end=`date +%s`
+echo "done in $((end-start)) seconds"
+</pre>
+The program will grab the EPG for all channels inside a same group.
+Count some 20 seconds for a grab.
+
+<br />
+Show the grabbed titles:
+<pre>
+cat $EPG_FILE | grep '<title'
+</pre>
