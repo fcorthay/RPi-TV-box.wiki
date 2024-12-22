@@ -13,7 +13,14 @@ The components I use are:
 The installation starts with a [https://www.raspberrypi.com/software/ Raspberry Pi OS] fresh install.
 As we are dealing with video, one should choose the Raspberry Pi OS with desktop.
 Whilst the SD card is being prepared, one can connect the RPi to an Ethernet cable and the tuner.
-With the SD card plugged-in connect the power supply and boot. 
+With the SD card plugged-in connect the power supply and boot.
 
-From this, one has to install:
-* the [[firmware driver]]
+I suggest to create a <code>control</code> user which will run the scripts in a closed environment:
+<pre>
+useradd -g users -G audio,video -m -s /bin/bash control
+passwd control
+</pre>
+
+From this, one has to:
+* install the [[firmware driver]]
+* make a first [[channel scan]]
