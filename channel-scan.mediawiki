@@ -25,7 +25,7 @@ COUNTRY=CH
 FRONTEND='t'
 CHANNELS_FILE_DIR=~/Public/www
 mkdir -p $CHANNELS_FILE_DIR
-CHANNELS_FILE="$CHANNELS_FILE_DIR/channels-1.txt"
+CHANNELS_FILE="$CHANNELS_FILE_DIR/channels-scan.txt"
 w_scan -c $COUNTRY -f $FRONTEND > $CHANNELS_FILE 2>/dev/null
 cat $CHANNELS_FILE | cut -d ':' -f 2 | sort | uniq
 </pre>
