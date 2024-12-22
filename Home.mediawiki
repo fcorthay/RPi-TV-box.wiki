@@ -24,3 +24,4 @@ passwd control
 From this, one has to:
 * install the [[firmware driver]]
 * make a first [[channel scan]]
+* build a [[channel list]]
