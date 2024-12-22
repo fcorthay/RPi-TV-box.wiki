@@ -31,10 +31,17 @@ w_scan -c $COUNTRY -f $FRONTEND > $SCANNED_CHANNELS_FILE 2>/dev/null
 end=`date +%s`
 echo "done in $((end-start)) seconds"
 </pre>
+Allow for some 10 minutes to have this done
+
+<br />
+Show the channels:
+<pre>
+cat $SCANNED_CHANNELS_FILE | cut -d ':' -f 1  | cut -d ';' -f 1 | sort
+</pre>
 
 Show the channel frequencies (in kHz):
 <pre>
-cat $CHANNELS_FILE | cut -d ':' -f 2 | sort | uniq
+cat $SCANNED_CHANNELS_FILE | cut -d ':' -f 2 | sort | uniq
 </pre>
 
 The idea behind this specific path is to serve the channel information via a web server
