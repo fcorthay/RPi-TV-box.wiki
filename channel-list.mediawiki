@@ -37,15 +37,14 @@ dvbv5-scan -o $DVB_CHANNELS_FILE $INITIAL_FILE
 end=`date +%s`
 echo "done in $((end-start)) seconds"
 </pre>
+This would require some 5&nbsp;minutes.
 
+<br />
 Show channels information:
 <pre>
 cat $DVB_CHANNELS_FILE | grep '^\[' | sed 's/[][]//g' | sort
 cat $DVB_CHANNELS_FILE | grep -A 16 'RTS 1'
 </pre>
-
-If the scan frequencies of the initial file don't match those obtained with <code>w_scan</code>
-one should make a copy of the initial file and edit it in order to match both lists.
 
 == Record from a channel ==
 
