@@ -1,0 +1,18 @@
+= Firmware driver =
+
+Plug the tuner hardware to the machine and check for errors:
+ dmesg | grep -i dvb
+
+If the driver is missing, find its file name:
+ dmesg | grep 'firmware file .* not found'
+
+Find the proper DVB firmware on [https://github.com/CoreELEC/dvb-firmware/tree/master/firmware GitHub].
+
+Install it in the system:
+ DRIVER='dvb-demod-si2168-b40-01.fw'
+ wget -O ~/Downloads/$DRIVER https://github.com/CoreELEC/dvb-firmware/raw/refs/heads/master/firmware/$DRIVER
+ sudo cp ~/Downloads/$DRIVER /lib/firmware/
+ ll /lib/firmware/dvb-*
+
+This process might have been done repeatedly with different sub-drivers
+until the error message disappears after a new scan attempt.
