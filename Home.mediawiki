@@ -6,4 +6,14 @@ The components I use are:
 * a [https://www.raspberrypi.com/products/raspberry-pi-4-model-b/ RPi 4]
 * a [https://www.hauppauge.com/pages/products/data_dualhd.html WinTV-dualHD] USB tuner stick
 * a 1&nbsp;TB harddisk
-* a RF cable connecting the RPi to the TV broadcast wall plug
+* a RF cable connecting the RPi to the TV wall plug
+
+= Installation =
+
+The installation starts with a [https://www.raspberrypi.com/software/ Raspberry Pi OS] fresh install.
+As we are dealing with video, one should choose the Raspberry Pi OS with desktop.
+Whilst the SD card is being prepared, one can connect the RPi to an Ethernet cable and the tuner.
+With the SD card plugged-in connect the power supply and boot. 
+
+From this, one has to install:
+* the [[firmware driver]]
