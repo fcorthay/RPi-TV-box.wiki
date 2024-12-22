@@ -1,0 +1,42 @@
+= DVB tools =
+
+Install the [https://www.linuxtv.org/wiki/index.php/DVBv5_Tools tools]:
+<pre>
+sudo apt install -y dvb-tools
+</pre>
+
+Check the adapter's capacities:
+ ll /dev/dvb/
+ dvb-fe-tool
+ dvb-fe-tool -a 1
+
+== Build channel list ==
+
+Download a scan table list:
+<pre>
+sudo apt install -y dtv-scan-tables
+</pre>
+
+Scan for channels:
+ COUNTRY='ch'
+ INITIAL_FILE="/usr/share/dvb/dvb-t/$COUNTRY-All"
+ CHANNELS_FILE=~/Public/www/channels-2.txt
+ <nowiki>cat $INITIAL_FILE | grep FREQUENCY | cut -d '=' -f 2 | uniq | sed 's/^[[:blank:]]*//' | sed 's/000[[:blank:]]*$//'</nowiki>
+ 
+ dvbv5-scan -o $CHANNELS_FILE $INITIAL_FILE
+ cat $CHANNELS_FILE | grep '^\[' | sed 's/[][]//g' | sort
+ cat $CHANNELS_FILE | grep -A 16 'RTS 1'
+
+If the scan frequencies of the initial file don't match those obtained with <code>w_scan</code>
+one should make a copy of the initial file and edit it in order to match both lists.
+
+== Record from a channel ==
+
+Record from a channel:
+ ADAPTER=0
+ CHANNEL='RTS 1'
+ CHANNELS_FILE=~/Public/www/channels-2.txt
+ DURATION=60
+ RECORD_FILE='/tmp/recording'
+ dvbv5-zap -a $ADAPTER -c $CHANNELS_FILE -r "$CHANNEL" -t $DURATION -o $RECORD_FILE.ts
+ ffmpeg -y -i $RECORD_FILE.ts -c copy $RECORD_FILE.mp4 2>/dev/null
