@@ -8,7 +8,9 @@ The components I use are:
 * a 1&nbsp;TB harddisk
 * a RF cable connecting the RPi to the TV wall plug
 
-= Installation =
+The use of a dual tuner allows to record a TV programme while playing another one.
+
+= Base installation =
 
 The installation starts with a [https://www.raspberrypi.com/software/ Raspberry Pi OS] fresh install.
 As we are dealing with video, one should choose the Raspberry Pi OS with desktop.
@@ -25,3 +27,7 @@ From this, one has to:
 * install the [[firmware driver]]
 * make a first [[channel scan]]
 * build a [[channel list]]
+
+= Programme guide =
+
+An Electronic Programme Guide (EPG) can be grabbed from the channels as they are being played.
