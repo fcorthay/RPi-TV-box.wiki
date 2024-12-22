@@ -37,7 +37,7 @@ dvbv5-scan -o $DVB_CHANNELS_FILE $INITIAL_FILE
 end=`date +%s`
 echo "done in $((end-start)) seconds"
 </pre>
-This would require some 5&nbsp;minutes.
+This requires some 5&nbsp;minutes.
 
 <br />
 Show channels information:
