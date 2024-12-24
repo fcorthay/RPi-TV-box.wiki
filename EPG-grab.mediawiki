@@ -59,3 +59,12 @@ Grab all TV programmes:
 $TV_BASE_DIR/epg/epg-grab.bash
 ls -lht $CHANNELS_FILE_DIR/*.xml
 </pre>
+
+Schedule the EPG update:
+* launch <code>sudo crontab -e</code>
+* select your preferred editor
+* scroll down to the bottom of the file and enter:
+<pre>
+   1  4  *   *   *      /home/control/Controls/RPi-TV-box/epg/epg-grab.bash
+</pre>
+This will schedule the EPG update a 04h01 every day.
