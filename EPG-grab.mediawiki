@@ -61,10 +61,11 @@ ls -lht $CHANNELS_FILE_DIR/*.xml
 </pre>
 
 Schedule the EPG update:
-* launch <code>sudo crontab -e</code>
+* launch <code>sudo crontab -e -u control</code> (adapt username)
 * select your preferred editor
-* scroll down to the bottom of the file and enter:
+* scroll down to the bottom of the file and enter (adapt path):
 <pre>
+# mm hh dom mon dow     command
    1  4  *   *   *      /home/control/Controls/RPi-TV-box/epg/epg-grab.bash
 </pre>
 This will schedule the EPG update a 04h01 every day.
