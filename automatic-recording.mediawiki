@@ -1,0 +1,58 @@
+= Automated recordings =
+
+Recordings can be automated based on the EPG info and a rules file.
+
+== Directory ==
+
+Prepare a reasonably large harddisk (1TB) and have it mounted automatically on boot (adapt):
+<pre>
+MOUNT_POINT='/media/storage'
+RECORD_DIR='recordings'
+USER='control:users'
+DISK_LABEL='Storage'
+</pre>
+
+Label it (adapt):
+<pre>
+lsblk -o name,fstype,size,label,mountpoint
+PARTITION='/dev/sda1'
+sudo umount $PARTITION
+sudo e2label $PARTITION $DISK_LABEL 
+</pre>
+
+Prepare the mount point
+<pre>
+sudo mkdir -p $MOUNT_POINT/$RECORD_DIR
+sudo chown -R $USER $MOUNT_POINT
+</pre>
+
+Edit <code>/ets/fstab</code> (adapt):
+<pre>
+LABEL=Storage	/media/storage	ext4	defaults	1 1
+</pre>
+
+Mount the partition:
+<pre>
+sudo mount $MOUNT_POINT
+</pre>
+
+== Rules file ==
+
+The rules file is an XML file such as:
+<pre>
+<ruleSet>
+  <rule>
+    <titleIs Invitation au voyage/>
+  </rule>
+  <rule>
+    <channel Arte/>
+    <titleContains journal/>
+  </rule>
+<ruleSet>
+</pre>
+
+Look for the possible [[EPG grab|EPG]] titles:
+<pre>
+EPG_FILE=~/Public/www/Arte.xml
+cat $EPG_FILE | grep '<title ' | sed 's/<\/title>//' | sed 's/.*>//' | sort
+</pre>
