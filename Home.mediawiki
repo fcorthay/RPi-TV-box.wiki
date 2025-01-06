@@ -35,4 +35,4 @@ An Electronic Programme Guide (EPG) can be [[EPG grab|grabbed]] from the channel
 
 = Recordings =
 
-[[automatic recording|Recordings]] can be automated based on the EPG info and a rules file.
+Recordings can be [[automatic recording|automated]] based on the EPG info and a rules file.
