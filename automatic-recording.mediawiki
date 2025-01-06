@@ -42,13 +42,13 @@ The rules file is an XML file such as:
 <pre>
 <ruleSet>
   <rule>
-    <titleIs Invitation au voyage/>
+    <title is="Invitation au voyage"/>
   </rule>
   <rule>
-    <channel Arte/>
-    <titleContains journal/>
+    <channel name="Arte"/>
+    <title contains="journal"/>
   </rule>
-<ruleSet>
+</ruleSet>
 </pre>
 
 Look for the possible [[EPG grab|EPG]] titles:
