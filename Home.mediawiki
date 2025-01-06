@@ -32,3 +32,7 @@ From this, one has to:
 = Programme guide =
 
 An Electronic Programme Guide (EPG) can be [[EPG grab|grabbed]] from the channels as they are being played.
+
+= Recordings =
+
+[[automatic recording|Recordings]] can be automated based on the EPG info and a rules file.
