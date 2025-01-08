@@ -71,3 +71,26 @@ Check the result:
 <pre>
 cat ~/Public/www/schedule.xml
 </pre>
+
+Run the scheduling on a daily basis:
+<pre>
+sudo crontab -e -u control
+</pre>
+and add (adapt):
+<pre>
+   5  4  *   *   *      /home/control/Controls/RPi-TV-box/recording/buildSchedule.py
+</pre>
+
+== Recording manager ==
+
+Test the recording manager:
+<pre>
+source ~/Controls/RPi-TV-box/configuration.bash
+$TV_BASE_DIR/recording/recordProgrammes.py -v
+</pre>
+
+While waiting for a new recording start, the manager:
+* periodically reloads the schedule file
+* removes the outdated schedules from that file
+
+As such, one can add new schedules in the schedule file while the recording manager is running.
