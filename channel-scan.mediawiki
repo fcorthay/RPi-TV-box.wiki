@@ -48,3 +48,7 @@ cat $SCANNED_CHANNELS_FILE | cut -d ':' -f 2 | sort | uniq
 
 The idea behind this specific path is to serve the channel information via a web server
 such as [https://www.lighttpd.net/ lighttpd] or [https://httpd.apache.org/ apache].
+
+= Channel List =
+
+Continue and build a [[channel list]]
