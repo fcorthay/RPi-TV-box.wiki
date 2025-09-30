@@ -10,13 +10,15 @@ sudo apt install w-scan
 Scan for TV DVB-T (terrestrial) channels (adapt the country):
 <pre>
 COUNTRY=CH
-w_scan -c $COUNTRY -f t
+FRONTEND='t'
+w_scan -c $COUNTRY -f $FRONTEND
 </pre>
 
 Scan for TV DVB-C (cable) channels:
 <pre>
 COUNTRY=CH
-w_scan -c $COUNTRY -f c
+FRONTEND='c'
+w_scan -c $COUNTRY -f $FRONTEND
 </pre>
 
 Create a channels file (adapt):
