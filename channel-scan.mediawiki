@@ -2,6 +2,11 @@
 
 [https://wiki.ubuntuusers.de/w_scan/ w_scan] is a TV channels scanner.
 
+Optionally, change to user <code>control</code>:
+<pre>
+su control
+</pre>
+
 Install it:
 <pre>
 sudo apt install w-scan
@@ -38,12 +43,12 @@ Allow for some 10 minutes to have this done
 <br />
 Show the channels:
 <pre>
-cat $SCANNED_CHANNELS_FILE | cut -d ':' -f 1  | cut -d ';' -f 1 | sort
+cat $SCANNED_CHANNELS_FILE | grep -e 'tune to' -e 'service ='
 </pre>
 
 Show the channel frequencies (in kHz):
 <pre>
-cat $SCANNED_CHANNELS_FILE | cut -d ':' -f 2 | sort | uniq
+cat $SCANNED_CHANNELS_FILE | grep 'signal ok' | cut -d ':' -f 1
 </pre>
 
 The idea behind this specific path is to serve the channel information via a web server
