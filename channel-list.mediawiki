@@ -3,6 +3,7 @@
 Install the [https://www.linuxtv.org/wiki/index.php/DVBv5_Tools tools]:
 <pre>
 sudo apt install -y dvb-tools
+sudo apt install -y ffmpeg
 </pre>
 
 Check the adapter's capacities:
@@ -24,22 +25,30 @@ Set the following variables:
 COUNTRY='ch'
 CHANNELS_FILE_DIR=~/Public/www
 SCANNED_CHANNELS_FILE="$CHANNELS_FILE_DIR/channels-scan.txt"
-INITIAL_FILE="/usr/share/dvb/dvb-t/$COUNTRY-All"
+REFERENCE_FILE="/usr/share/dvb/dvb-t/$COUNTRY-All"
 DVB_CHANNELS_FILE="$CHANNELS_FILE_DIR/channels-dvb.txt"
 </pre>
 
 Check channels list:
 <pre>
-cat $INITIAL_FILE | grep FREQUENCY | cut -d '=' -f 2 | uniq | sed 's/^[[:blank:]]*//' | sed 's/000[[:blank:]]*$//'
+echo -e "\nChannels found :"
+cat $SCANNED_CHANNELS_FILE | grep 'signal ok' | cut -d ':' -f 1
+echo -e "\nOfficial channel list :"
+cat $REFERENCE_FILE | grep FREQUENCY | cut -d '=' -f 2 | uniq | sed 's/^[[:blank:]]*//' | sed 's/000[[:blank:]]*$//'
+echo
 </pre>
 
 If the scan frequencies of the DVB channels file don't match those obtained with <code>w_scan</code>,
-one should make a copy of the initial file and edit it in order to match both lists.
+one should make a copy of the initial file and edit it in order to match both lists:
+<pre>
+sudo cp $REFERENCE_FILE $REFERENCE_FILE.bak
+sudo nano $REFERENCE_FILE
+</pre>
 
 Build channels list:
 <pre>
 start=`date +%s`
-dvbv5-scan -o $DVB_CHANNELS_FILE $INITIAL_FILE
+dvbv5-scan -o $DVB_CHANNELS_FILE $REFERENCE_FILE
 end=`date +%s`
 echo "done in $((end-start)) seconds"
 </pre>
@@ -63,3 +72,7 @@ DVB_CHANNELS_FILE=~/Public/www/channels-dvb.txt
 dvbv5-zap -c $DVB_CHANNELS_FILE -r "$CHANNEL" -t $DURATION -o $RECORD_FILE.ts
 ffmpeg -y -i $RECORD_FILE.ts -c copy $RECORD_FILE.mp4 2>/dev/null
 </pre>
+
+= Program guide =
+
+Continue and build a [[EPG grab|program guide]].
