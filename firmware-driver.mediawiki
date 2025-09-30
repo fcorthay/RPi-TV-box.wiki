@@ -23,3 +23,7 @@ ll /lib/firmware/dvb-*
 
 This process might have been done repeatedly with different sub-drivers
 until the error message disappears after a new scan attempt.
+
+= Channel scan =
+
+Continue and make a first [[channel scan]].
