@@ -19,11 +19,17 @@ Download a scan table list:
 sudo apt install -y dtv-scan-tables
 </pre>
 
-Check channels list:
+Set the following variables:
 <pre>
 COUNTRY='ch'
+CHANNELS_FILE_DIR=~/Public/www
+SCANNED_CHANNELS_FILE="$CHANNELS_FILE_DIR/channels-scan.txt"
 INITIAL_FILE="/usr/share/dvb/dvb-t/$COUNTRY-All"
-DVB_CHANNELS_FILE=~/Public/www/channels-dvb.txt
+DVB_CHANNELS_FILE="$CHANNELS_FILE_DIR/channels-dvb.txt"
+</pre>
+
+Check channels list:
+<pre>
 cat $INITIAL_FILE | grep FREQUENCY | cut -d '=' -f 2 | uniq | sed 's/^[[:blank:]]*//' | sed 's/000[[:blank:]]*$//'
 </pre>
 
