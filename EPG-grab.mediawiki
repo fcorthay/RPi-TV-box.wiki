@@ -83,3 +83,7 @@ Schedule the EPG update:
    1  4  *   *   *      /home/control/Controls/RPi-TV-box/epg/epg-grab.bash
 </pre>
 This will schedule the EPG update a 04h01 every day.
+
+= Automatic recording =
+
+Continue and schedule [[automatic recording]].
