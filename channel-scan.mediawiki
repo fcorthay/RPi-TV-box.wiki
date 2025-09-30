@@ -29,7 +29,7 @@ CHANNELS_FILE_DIR=~/Public/www
 SCANNED_CHANNELS_FILE="$CHANNELS_FILE_DIR/channels-scan.txt"
 mkdir -p $CHANNELS_FILE_DIR
 start=`date +%s`
-w_scan -c $COUNTRY -f $FRONTEND > $SCANNED_CHANNELS_FILE 2>/dev/null
+w_scan -c $COUNTRY -f $FRONTEND 2>&1 | tee $SCANNED_CHANNELS_FILE
 end=`date +%s`
 echo "done in $((end-start)) seconds"
 </pre>
