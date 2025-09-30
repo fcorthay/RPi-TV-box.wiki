@@ -46,9 +46,9 @@ cd Controls
 git clone https://github.com/fcorthay/RPi-TV-box.git
 </pre>
 
-Install the following Python library:
+Install the following Python libraries:
 <pre>
-sudo apt install python3-xmltodict
+sudo apt install -y python3-xmltodict python3-psutil
 </pre>
 
 If required, update the environment variables in <code>configuration.bash</code> at the root of the repository,
