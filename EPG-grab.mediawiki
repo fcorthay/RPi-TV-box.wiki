@@ -4,7 +4,7 @@ An Electronic Programme Guide (EPG) can be grabbed from the channels as they are
 
 Install [https://github.com/hiroshiyui/epgrab/ epgrab]:
 <pre>
-sudo apt install cmake
+sudo apt install -y cmake
 cd /tmp
 git clone https://github.com/hiroshiyui/epgrab.git
 cd epgrab/
@@ -37,6 +37,20 @@ cat $EPG_FILE | grep '<title'
 
 = Programme guide =
 
+Install the repository files:
+<pre>
+su control
+cd
+mkdir -p Controls
+cd Controls
+git clone https://github.com/fcorthay/RPi-TV-box.git
+</pre>
+
+Install the following Python library:
+<pre>
+sudo apt install python3-xmltodict
+</pre>
+
 If required, update the environment variables in <code>configuration.bash</code> at the root of the repository,
 more specifically:
 * <code>TV_BASE_DIR</code>
@@ -54,7 +68,7 @@ CHANNEL='Arte'
 $TV_BASE_DIR/epg/epg-grab.py -c $DVB_CHANNELS_FILE -d $CHANNELS_FILE_DIR $CHANNEL -v
 </pre>
 
-Grab all TV programmes:
+Grab all TV programmes of your list:
 <pre>
 $TV_BASE_DIR/epg/epg-grab.bash
 ls -lht $CHANNELS_FILE_DIR/*.xml
