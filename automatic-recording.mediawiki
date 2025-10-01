@@ -94,3 +94,8 @@ While waiting for a new recording start, the manager:
 * removes the outdated schedules from that file
 
 As such, one can add new schedules in the schedule file while the recording manager is running.
+
+Run the recording manager in background:
+<pre>
+nohup $TV_BASE_DIR/recording/recordProgrammes.py &
+</pre>
