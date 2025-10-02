@@ -48,7 +48,7 @@ git clone https://github.com/fcorthay/RPi-TV-box.git
 
 Install the following Python libraries:
 <pre>
-sudo apt install -y python3-xmltodict python3-psutil
+sudo apt install -y python3-xmltodict python3-psutil python3-unidecode
 </pre>
 
 If required, update the environment variables in <code>configuration.bash</code> at the root of the repository,
