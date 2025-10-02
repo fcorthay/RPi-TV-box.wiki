@@ -53,8 +53,15 @@ The rules file is an XML file such as:
 
 Look for the possible [[EPG grab|EPG]] titles (do this for different channels):
 <pre>
-EPG_FILE=~/Public/www/Arte.xml
+CHANNEL='Arte'
+EPG_FILE=~/Public/www/$CHANNEL.xml
 cat $EPG_FILE | grep '<title ' | sed 's/<\/title>//' | sed 's/.*>//' | sort | uniq
+</pre>
+
+As an alternative:
+<pre>
+CHANNEL='Arte'
+$TV_BASE_DIR/recording/showProgramme.py -c $CHANNEL -v
 </pre>
 
 From this, edit the <code>~/Controls/RPi-TV-box/recording/ruleSet.xml</code> rules file to your wishes.
